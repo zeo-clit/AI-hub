@@ -7,48 +7,81 @@ PORT = 8040
 PAGE = """<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Hub</title>
 <style>
 *{box-sizing:border-box}[hidden]{display:none!important}
-body{font:16px system-ui;margin:0;background:#06081a;color:#eef;display:flex;min-height:100vh}
-nav{width:220px;padding:18px;border-right:1px solid #222750;flex-shrink:0}
-nav h2{margin:0 0 20px;color:#8b5cff}
-main{flex:1;min-width:0;padding:18px;max-width:1100px}
-input,select,textarea,button{width:100%;font:inherit;padding:11px;margin-top:8px;border-radius:10px;border:1px solid #2a3060;background:#0d1130;color:#eef}
+body{font:14px system-ui;margin:0;background:#05071a;color:#eef;display:flex;min-height:100vh}
+nav{width:240px;padding:16px;border-right:1px solid #1b2048;display:flex;flex-direction:column;gap:6px;flex-shrink:0}
+.logo{font-size:19px;font-weight:700;margin-bottom:22px}.logo i{font-style:normal;color:#7c3aed;font-size:34px;float:left;margin-right:10px}.logo small{display:block;font-weight:400;color:#99a;font-size:13px}
+button,input,select,textarea{font:inherit;color:#eef;background:#0c102c;border:1px solid #252b5c;border-radius:10px;padding:11px}
 button{cursor:pointer}
-button.on,.go{background:linear-gradient(90deg,#6d28ff,#4f46e5);border:0}
-.box{background:#0b0e28;border:1px solid #222750;border-radius:16px;padding:18px;margin-bottom:14px}
-.hero{padding:40px;background:radial-gradient(circle at 85% 30%,#3b2bb0,#0b0e28 65%)}
-.hero h1{font-size:46px;margin:8px 0;line-height:1.1}
-.hero span{background:linear-gradient(90deg,#a855f7,#3b82f6);-webkit-background-clip:text;color:transparent}
-.hero button{width:auto;padding:12px 24px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:14px}
-.cards .box{margin:0}.cards b{display:block;font-size:30px}
-svg{width:100%;height:160px}
+nav button{background:none;border:0;text-align:left;color:#aab;padding:13px 16px}
+nav button.on,.go{background:linear-gradient(90deg,#6d28ff,#3b2f9e);color:#fff;border:0}
+.status{margin-top:auto;border:1px solid #1b2048;border-radius:12px;padding:14px}.status b{display:block;color:#34d399;font-size:19px}
+main{flex:1;min-width:0;padding:16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}header input{width:min(430px,70%)}
+.box{background:#0a0d25;border:1px solid #1d2352;border-radius:14px;padding:18px;margin-bottom:14px}
+.hero{position:relative;overflow:hidden;min-height:340px;padding:44px 40px}
+.hero>*{position:relative;z-index:1}
+.hero small{letter-spacing:4px;color:#8b7bff}
+.hero h1{font-size:56px;line-height:1.15;margin:14px 0}
+.hero h1 span{background:linear-gradient(90deg,#a855f7,#3b82f6);-webkit-background-clip:text;color:transparent}
+.hero button{border-radius:30px;padding:13px 24px;margin:8px 10px 0 0}
+.racks{position:absolute!important;z-index:0!important;right:0;top:0;bottom:0;width:55%;display:flex;align-items:flex-end;gap:10px;padding:0 20px 30px;perspective:600px;background:radial-gradient(ellipse at 60% 80%,#3b22c9aa,transparent 70%)}
+.racks div{flex:1;border:1px solid #4f46e5;border-radius:4px;transform:rotateY(-25deg);background:repeating-linear-gradient(#0b0f2e 0 9px,#1d4ed8 10px 11px,#0b0f2e 12px 17px);box-shadow:0 0 25px #6d28ff99}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px}.cards .box{margin:0}.cards b{display:block;font-size:28px}
+.cards svg{width:100%;height:36px}
+.two{display:grid;grid-template-columns:5fr 3fr;gap:14px}
+#line{vector-effect:non-scaling-stroke}
+.chart{width:100%;height:170px;background:repeating-linear-gradient(#232a5a 0 1px,transparent 1px 25%)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 0;border-bottom:1px solid #1b2048}.row em{color:#34d399;font-style:normal}
+.wide>select,.wide>input,.wide>textarea,.wide>button{width:100%;margin-top:8px}
 .msg{white-space:pre-wrap;overflow-wrap:anywhere;background:#151a40;border-radius:10px;padding:10px;margin-top:8px}
 a{color:#a78bfa}
-@media(max-width:700px){body{display:block}nav{width:auto;border:0}.hero h1{font-size:34px}}
+@media(max-width:1000px){.cards{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.racks{opacity:.25}}
+@media(max-width:700px){body{display:block}nav{width:auto;border:0}.hero h1{font-size:36px}}
 </style>
-<nav><h2>▲ AI Hub</h2>
-<button data-page="home" class="on">⌂ Dashboard</button>
-<button data-page="chat">◈ Chat</button>
-<button data-page="settings">⚙ Settings</button></nav>
+<nav><div class="logo"><i>▲</i>AI Server<small>Control Panel</small></div>
+<button data-page="home" class="on">⌂ &nbsp;Dashboard</button>
+<button data-page="chat">⬡ &nbsp;AI Models</button>
+<button data-page="server">☰ &nbsp;Server Control</button>
+<button data-page="home" data-to="perf">▥ &nbsp;Monitoring</button>
+<button data-page="users">👥 &nbsp;Users</button>
+<button data-page="settings">⚙ &nbsp;Settings</button>
+<button data-page="logs">▤ &nbsp;Logs</button>
+<button data-page="support">🎧 &nbsp;Support</button>
+<div class="status">● Server Status<b id="state">Online</b><span id="up">Uptime: 0 min</span></div></nav>
 <main>
+<header><input id="search" placeholder="🔍  Search the menu, then press Enter"><span>🔔 &nbsp; 👤 Admin</span></header>
 <div id="home">
-  <div class="box hero">YOUR AI HUB<h1>Power Your AI<br><span>All In One Place</span></h1>
-  <p>Pick an AI. Make it yours. Chat.</p><button class="go" id="start">⚡ Get Started →</button></div>
+  <div class="box hero"><div class="racks"><div style="height:35%"></div><div style="height:48%"></div><div style="height:62%"></div><div style="height:90%"></div><div style="height:80%"></div><div style="height:68%"></div></div>
+    <small>NEXT-GEN AI SERVER</small><h1>Power Your AI<br><span>Without Limits</span></h1>
+    <p>Deploy. Manage. Scale. — All in one place.</p>
+    <button class="go" id="start">⚡ Get Started →</button><button id="docs">📖 View Docs</button></div>
   <div class="cards">
-    <div class="box">CPU Usage<b id="cpu">–</b></div><div class="box">RAM Usage<b id="ram">–</b></div>
-    <div class="box">Storage<b id="disk">–</b></div><div class="box">Messages sent<b id="count">0</b></div></div>
-  <div class="box">CPU while this page is open<svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline id="line" fill="none" stroke="#8b5cff" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div>
+    <div class="box">CPU Usage<b id="cpu">–</b><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline data-spark="cpu" fill="none" stroke="#3b82f6" stroke-width="5"/></svg></div>
+    <div class="box">RAM Usage<b id="ram">–</b><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline data-spark="ram" fill="none" stroke="#8b5cf6" stroke-width="5"/></svg></div>
+    <div class="box">Storage<b id="disk">–</b><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline data-spark="disk" fill="none" stroke="#14b8a6" stroke-width="5"/></svg></div>
+    <div class="box">Messages Sent<b id="count">0</b><span style="color:#d946ef">this visit</span></div></div>
+  <div class="two">
+    <div class="box" id="perf">▥ Server Performance (CPU, live)<br><br><svg class="chart" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline id="line" fill="none" stroke="#8b5cff" stroke-width="3"/></svg></div>
+    <div class="box">⬡ AI Models
+      <div class="row">Free (Ollama)<button data-ai="free">Manage</button></div>
+      <div class="row">Claude<button data-ai="claude">Manage</button></div>
+      <div class="row">ChatGPT<button data-ai="openai">Manage</button></div>
+      <div class="row">Gemini<button data-ai="gemini">Manage</button></div></div></div>
 </div>
-<div id="chat" class="box" hidden><h2>Chat</h2>
+<div id="chat" class="box wide" hidden><h2>AI Models</h2>
   <select id="who"><option value="free">Free (on this PC, needs Ollama)</option><option value="claude">Claude</option><option value="openai">ChatGPT</option><option value="gemini">Gemini</option></select>
   <input id="key" type="password" autocomplete="off" placeholder="Paste this AI's API key">
   <p id="where"></p><select id="model"></select>
   <div id="talk"></div>
   <input id="msg" placeholder="Type a message and press Enter">
   <button id="new">New chat</button></div>
-<div id="settings" class="box" hidden><h2>Settings</h2>
+<div id="settings" class="box wide" hidden><h2>Settings</h2>
   <textarea id="how" rows="4" placeholder="Make your own AI: how should it act?"></textarea>
   <button id="forget">Forget all my keys</button></div>
+<div id="server" class="box" hidden><h2>Server Control</h2><p>The hub is running on this PC. To stop it, click the CMD window and press Ctrl+C.</p></div>
+<div id="users" class="box" hidden><h2>Users</h2><p>Admin (you). This hub only opens on this PC.</p></div>
+<div id="logs" class="box" hidden><h2>Logs</h2><div id="log"></div></div>
+<div id="support" class="box" hidden><h2>Support and Docs</h2><p>Free chat: open Ollama, then pick Free under AI Models.</p><p>Other AIs: pick one and paste your own API key. Never share it.</p></div>
 </main>
 <script>
 const $ = id => document.getElementById(id);
@@ -90,26 +123,43 @@ $("msg").onkeydown = async e => {
     const d = await ask("/chat", {who: $("who").value, key: $("key").value.trim(), model: $("model").value, how: $("how").value, messages});
     out.textContent = "AI: " + (d.reply || d.error);
     if (d.reply) history = [...messages, {role: "assistant", content: d.reply}];
-  } catch { out.textContent = "The PowerShell window is closed."; }
+  } catch { out.textContent = "The CMD window is closed."; }
   busy = false;
 };
-function show(page) {
-  for (const id of ["home", "chat", "settings"]) $(id).hidden = id !== page;
-  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.page === page));
+const pages = ["home", "chat", "settings", "server", "users", "logs", "support"];
+function log(text) { const d = document.createElement("div"); d.className = "row"; d.textContent = new Date().toLocaleTimeString() + "  " + text; $("log").prepend(d); }
+function show(page, from) {
+  for (const id of pages) $(id).hidden = id !== page;
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", from ? b === from : b.dataset.page === page && !b.dataset.to));
+  log("Opened " + (from ? from.textContent.trim() : page));
 }
-document.querySelectorAll("nav button").forEach(b => b.onclick = () => show(b.dataset.page));
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => { show(b.dataset.page, b); if (b.dataset.to) $(b.dataset.to).scrollIntoView({behavior: "smooth"}); });
 $("start").onclick = () => show("chat");
-const points = [];
+$("docs").onclick = () => show("support");
+document.querySelectorAll("[data-ai]").forEach(b => b.onclick = () => { $("who").value = b.dataset.ai; $("who").onchange(); show("chat"); });
+$("search").onkeydown = e => {
+  const q = $("search").value.trim().toLowerCase();
+  if (e.key !== "Enter" || !q) return;
+  const found = [...document.querySelectorAll("nav button")].find(b => b.textContent.toLowerCase().includes(q));
+  if (found) { found.click(); $("search").value = ""; }
+};
+const started = Date.now(), seen = {cpu: [], ram: [], disk: []};
+const draw = list => list.map((v, i) => `${i * 100 / 39},${100 - v}`).join(" ");
 async function stats() {
   try {
     const d = await ask("/stats", {});
+    $("state").textContent = "Online";
+    $("up").textContent = "Uptime: " + Math.floor((Date.now() - started) / 60000) + " min";
     if (d.error) $("cpu").textContent = d.error;
     else {
       for (const k of ["cpu", "ram", "disk"]) $(k).textContent = d[k] + "%";
-      points.push(d.cpu); if (points.length > 40) points.shift();
-      $("line").setAttribute("points", points.map((v, i) => `${i * 100 / 39},${100 - v}`).join(" "));
+      for (const k in seen) {
+        seen[k].push(d[k]); if (seen[k].length > 40) seen[k].shift();
+        document.querySelector(`[data-spark="${k}"]`).setAttribute("points", draw(seen[k]));
+      }
+      $("line").setAttribute("points", draw(seen.cpu));
     }
-  } catch {}
+  } catch { $("state").textContent = "Offline"; }
   setTimeout(stats, 3000);
 }
 stats();
